@@ -1,0 +1,2 @@
+"""Módulo src - Assistente Logos."""
+

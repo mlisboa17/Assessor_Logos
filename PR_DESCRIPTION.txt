@@ -1,0 +1,20 @@
+This PR implements an "agenda" feature for the CLI.
+
+- Added commands:
+  - `agenda add "<texto>"` — parse phrases in Portuguese (e.g., "médico quinta-feira às 16:00", "dia 25 às 16:00"), ask for confirmation and save with `--yes` for non-interactive usage.
+  - `agenda list` — list scheduled events (includes ID).
+  - `agenda remove <id>` — remove an event by id.
+- Parsing: supports relative weekdays (e.g., "próxima quinta"), explicit “dia N”, time formats (`16`, `16:00`, `16h`), and weekly recurrence recognition.
+- Storage: events saved in `data/agenda.json` (JSON, ISO datetimes in UTC).
+- Tests: new unit tests covering parser and CLI flows (`tests/test_agenda.py`, `tests/test_agenda_remove.py`).
+- Docs: added `SYSTEM_REQUIREMENTS.md` and `requirements.txt`, updated `CHANGELOG.md`.
+
+How to test locally:
+1. Apply changes (if using the patch bundle):
+   python apply_patch.py changes_bundle.patch
+2. Run tests:
+   python -m pytest -q
+
+Notes:
+- No external calendar integration yet; ICS export or system-calendar integration can be added later.
+- All tests pass locally (35 passed).
